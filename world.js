@@ -56,7 +56,7 @@ $('action').addEventListener('pointerdown',e=>{e.preventDefault();action();});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)action();});
 document.addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true;btn.setPointerCapture(e.pointerId);});const off=()=>touch[k]=false;btn.addEventListener('pointerup',off);btn.addEventListener('pointercancel',off);btn.addEventListener('lostpointercapture',off);});
-function down(code){return !!keys[code]}
+function down(code){const alt={KeyW:'ArrowUp',KeyS:'ArrowDown',KeyA:'ArrowLeft',KeyD:'ArrowRight'}[code];return !!keys[code]||!!(alt&&keys[alt]);}
 function axis(pos,neg,tpos,tneg){return (down(pos)||tpos?1:0)-(down(neg)||tneg?1:0)}
 const clock=new THREE.Clock();let cameraYaw=0;
 function update(dt){
@@ -85,5 +85,5 @@ function update(dt){
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started)update(dt);renderer.render(scene,camera);}
 camera.position.set(0,7,14);camera.lookAt(0,0,0);animate();
-$('start').addEventListener('click',()=>{$('intro').style.display='none';started=true;player.position.set(-72,0,26);player.rotation.y=Math.PI/2;toast('WELCOME TO THE VALLEY // FIND THE RED 4X4');});
+$('start').addEventListener('click',()=>{$('intro').style.display='none';started=true;player.position.set(-58,0,26);player.rotation.y=Math.PI/2;toast('WELCOME TO THE VALLEY // FIND THE RED 4X4');});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);});
