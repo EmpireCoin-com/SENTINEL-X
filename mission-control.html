@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e16"><title>SENTINEL-X // MISSION CONTROL</title>
+<style>
+:root{--bg:#070d14;--panel:#101d29;--line:#294253;--cyan:#50d5dc;--gold:#e2b66f;--muted:#8aa0af;--text:#e1ebf0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#142a3b 0,#070d14 65%);color:var(--text);font:14px/1.5 Arial,system-ui,sans-serif;min-height:100vh}
+header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#09131ddd;border-bottom:1px solid #263b4b}
+.brand{color:#e8f2f5;text-decoration:none;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}header a:last-child{color:#9bb1bf;text-decoration:none;font-size:10px;letter-spacing:1px}
+main{max-width:1120px;margin:30px auto;padding:0 16px}.eyebrow{color:var(--cyan);font:10px monospace;letter-spacing:2px}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 22px}.intro h1{font-size:clamp(24px,4vw,36px);letter-spacing:2px;margin:0}.tag{border:1px solid #795a32;color:var(--gold);padding:5px 9px;font:9px monospace}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.mission{background:linear-gradient(145deg,#122231,#0a151f);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;min-height:300px;position:relative}.mission.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #50d5dc44,0 12px 34px #0005}.code{font:10px monospace;color:var(--cyan);letter-spacing:1.5px}.mission h2{font-size:17px;letter-spacing:1px;margin:10px 0 4px}.region{color:var(--gold);font:10px monospace;letter-spacing:1px}.desc{color:#a5b7c3;font-size:12px;line-height:1.65;min-height:60px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.meta div{background:#09141e;border:1px solid #1c3040;padding:8px}.meta small{display:block;color:var(--muted);font:8px monospace;letter-spacing:1px}.meta b{font:11px monospace}.mission button{margin-top:auto;background:#142a39;border:1px solid #38586b;color:#dceaf0;padding:11px;letter-spacing:1px;font-size:10px;cursor:pointer}.mission.selected button{background:#16434a;border-color:#32838a;color:#c3ffff}.brief{margin-top:16px;padding:15px 17px;background:#0d1925;border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.brief h3{font:10px monospace;color:var(--cyan);letter-spacing:1.5px;margin:0 0 6px}.brief p{font-size:11px;color:#a8bac6;margin:0;max-width:720px}.launch{background:#17616a;border:1px solid #47cbd0;color:#fff;padding:13px 20px;font-weight:800;letter-spacing:1px;cursor:pointer;white-space:nowrap}.launch:disabled{opacity:.35;cursor:not-allowed}.note{color:#71899a;font-size:10px;margin-top:14px;line-height:1.7}
+@media(max-width:760px){main{margin:20px auto}.intro{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.mission{min-height:0}.desc{min-height:0}.brief{grid-template-columns:1fr}.launch{width:100%}header{padding:0 10px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html">SENTINEL<span>-X</span></a><a href="./index.html">← COMMAND DASHBOARD</a></header>
+<main>
+<div class="eyebrow">SIMULATION NETWORK / OPERATIONS DESK</div>
+<div class="intro"><h1>MISSION CONTROL</h1><span class="tag">FICTIONAL SCENARIOS ONLY</span></div>
+<div class="grid" id="missions">
+<article class="mission selected" data-id="nightfall"><div class="code">SX-07A · PURSUIT EXERCISE</div><h2>OPERATION NIGHTFALL</h2><div class="region">KABUL → GHAZNI → KANDAHAR</div><p class="desc">A long-range training scenario across the central and southern map sectors. Follow a fictional contact along a mapped road route.</p><div class="meta"><div><small>THEATER</small><b>AFGHANISTAN</b></div><div><small>DIFFICULTY</small><b>STANDARD</b></div><div><small>OBJECTIVE</small><b>MAINTAIN CONTACT</b></div><div><small>MODE</small><b>ROAD PURSUIT</b></div></div><button type="button">SELECT SCENARIO</button></article>
+<article class="mission" data-id="ironveil"><div class="code">SX-12C · ROUTE EXERCISE</div><h2>OPERATION IRON VEIL</h2><div class="region">HERAT → FARAH → KANDAHAR</div><p class="desc">A western-to-southern training route. Monitor the simulated movement and review each route segment in the operations map.</p><div class="meta"><div><small>THEATER</small><b>AFGHANISTAN</b></div><div><small>DIFFICULTY</small><b>ADVANCED</b></div><div><small>OBJECTIVE</small><b>COMPLETE ROUTE</b></div><div><small>MODE</small><b>ROAD PURSUIT</b></div></div><button type="button">SELECT SCENARIO</button></article>
+<article class="mission" data-id="highland"><div class="code">SX-03B · REGIONAL EXERCISE</div><h2>OPERATION HIGHLAND RUN</h2><div class="region">MAZAR → SAMANGAN → KABUL</div><p class="desc">A northern-to-central training scenario through changing terrain. Keep the fictional contact in view until the exercise is complete.</p><div class="meta"><div><small>THEATER</small><b>AFGHANISTAN</b></div><div><small>DIFFICULTY</small><b>STANDARD</b></div><div><small>OBJECTIVE</small><b>FOLLOW THE ROUTE</b></div><div><small>MODE</small><b>ROAD PURSUIT</b></div></div><button type="button">SELECT SCENARIO</button></article>
+</div>
+<section class="brief"><div><h3 id="briefTitle">MISSION BRIEFING · OPERATION NIGHTFALL</h3><p id="briefText">A fictional contact has entered the Kabul training sector. Start the exercise, monitor its simulated route, and complete the road-pursuit scenario. All movement is generated for gameplay only.</p></div><button class="launch" id="launch" type="button">▶ START MISSION</button></section>
+<p class="note">All targets, units, routes, checkpoints and events are fictional gameplay elements. No real person, device or vehicle is tracked. The map displays public geographic roads solely as the backdrop for the simulation.</p>
+</main>
+<script>
+const scenarios={
+nightfall:{name:'OPERATION NIGHTFALL',brief:'A fictional contact has entered the Kabul training sector. Start the exercise, monitor its simulated route, and complete the road-pursuit scenario. All movement is generated for gameplay only.',points:[{latlng:[34.5553,69.2075],speed:40},{latlng:[33.5539,68.4269],speed:60},{latlng:[31.6289,65.7153],speed:60}],checkpoints:[{latlng:[33.5539,68.4269],type:'TRAINING GATE'}]},
+ironveil:{name:'OPERATION IRON VEIL',brief:'A fictional contact has entered the western training sector. Follow the simulated route from Herat through Farah toward Kandahar and review the route telemetry.',points:[{latlng:[34.3529,62.2040],speed:40},{latlng:[32.3745,62.1164],speed:60},{latlng:[31.6289,65.7153],speed:60}],checkpoints:[{latlng:[32.3745,62.1164],type:'TRAINING GATE'}]},
+highland:{name:'OPERATION HIGHLAND RUN',brief:'A fictional contact has entered the northern training sector. Follow the simulated route from Mazar-i-Sharif through Samangan toward Kabul and complete the exercise.',points:[{latlng:[36.7069,67.1109],speed:40},{latlng:[36.0658,66.8897],speed:50},{latlng:[34.5553,69.2075],speed:60}],checkpoints:[{latlng:[36.0658,66.8897],type:'TRAINING GATE'}]}
+};
+let selected='nightfall';
+function choose(id){selected=id;document.querySelectorAll('.mission').forEach(card=>{const active=card.dataset.id===id;card.classList.toggle('selected',active);card.querySelector('button').textContent=active?'✓ SELECTED':'SELECT SCENARIO';});const s=scenarios[id];document.getElementById('briefTitle').textContent='MISSION BRIEFING · '+s.name;document.getElementById('briefText').textContent=s.brief;}
+document.querySelectorAll('.mission').forEach(card=>{card.querySelector('button').addEventListener('click',()=>choose(card.dataset.id));card.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')choose(card.dataset.id);});});
+document.getElementById('launch').addEventListener('click',()=>{const s=scenarios[selected];const config={version:2,scenarioId:selected,missionName:s.name,briefing:s.brief,points:s.points,stops:[],checkpoints:s.checkpoints,createdAt:new Date().toISOString()};localStorage.setItem('sentinelXScenario',JSON.stringify(config));location.href='./live-map.html';});
+choose(selected);
+</script>
+</body></html>
