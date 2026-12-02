@@ -25,17 +25,30 @@
     </section>
     <aside>
       <section class="panel">
+        <div class="section-head"><span>SECURE ACCOUNT</span><span class="pill" id="authState">SIGNED OUT</span></div>
+        <p id="authMessage">Sign in with an email magic link. No password is stored by this app.</p>
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <div class="actions" style="margin-top:9px">
+          <button class="primary" id="sendLink">Send sign-in link</button>
+          <button id="signOut" disabled>Sign out</button>
+        </div>
+      </section>
+      <section class="panel">
         <div class="section-head"><span>DEVICE CONSOLE</span><span class="pill">PRIVATE</span></div>
         <label for="codename">Device codename</label>
-        <input id="codename" value="EAGLE-07" maxlength="32">
+        <input id="codename" value="EAGLE-07" maxlength="24" autocomplete="off">
+        <div class="actions" style="margin-top:9px">
+          <button id="registerDevice" disabled>Register this device</button>
+        </div>
         <div class="stats">
           <div><small>STATUS</small><strong id="gpsStatus">NOT SHARING</strong></div>
           <div><small>ACCURACY</small><strong id="accuracy">—</strong></div>
           <div><small>LAST UPDATE</small><strong id="updated">—</strong></div>
           <div><small>SPEED</small><strong id="speed">—</strong></div>
         </div>
-        <p class="notice">Real GPS is available only for this device after you explicitly grant location permission. Sharing remains visible and can be stopped at any time.</p>
-        <div class="actions"><button class="primary" id="start">Start sharing this device</button><button id="stop" disabled>Stop sharing</button></div>
+        <p class="notice">Location sharing starts only after sign-in, device registration, and your explicit button press. Stop sharing at any time.</p>
+        <div class="actions"><button class="primary" id="start" disabled>Start sharing this device</button><button id="stop" disabled>Stop sharing</button></div>
       </section>
       <section class="panel">
         <div class="section-head"><span>SIMULATION MODE</span><span class="pill muted">FICTIONAL</span></div>
@@ -50,6 +63,7 @@
   </main>
   <footer>Map data © OpenStreetMap contributors · Satellite imagery is not included in this starter.</footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="./app.js"></script>
 </body>
 </html>
