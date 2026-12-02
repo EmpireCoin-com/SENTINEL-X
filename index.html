@@ -13,7 +13,7 @@
 <body>
   <header>
     <div><div class="eyebrow">GEOSPATIAL INTELLIGENCE PLATFORM</div><h1>SENTINEL-X</h1></div>
-    <span class="status"><i></i> MAP SERVICE</span>
+    <span class="status" id="networkState"><i></i> ONLINE</span>
   </header>
   <main>
     <section class="map-wrap">
@@ -25,14 +25,19 @@
     </section>
     <aside>
       <section class="panel">
-        <div class="section-head"><span>SECURE ACCOUNT</span><span class="pill" id="authState">SIGNED OUT</span></div>
-        <p id="authMessage">Sign in with an email magic link. No password is stored by this app.</p>
-        <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
-        <div class="actions" style="margin-top:9px">
-          <button class="primary" id="sendLink">Send sign-in link</button>
+        <div class="section-head"><span>SECURE ACCESS</span><span class="pill" id="authState">SIGNED OUT</span></div>
+        <p id="authMessage">Choose guest access for a quick start, or use email for a recoverable account.</p>
+        <div class="actions access-actions">
+          <button class="primary" id="guestLogin">Continue as Guest</button>
           <button id="signOut" disabled>Sign out</button>
         </div>
+        <details class="email-access">
+          <summary>Sign in with email</summary>
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <div class="actions" style="margin-top:9px"><button id="sendLink">Send sign-in link</button></div>
+        </details>
+        <p class="offline-note" id="offlineNote">Offline-ready app shell · Map tiles require an internet connection.</p>
       </section>
       <section class="panel">
         <div class="section-head"><span>DEVICE CONSOLE</span><span class="pill">PRIVATE</span></div>
