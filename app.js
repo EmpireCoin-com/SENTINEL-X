@@ -41,7 +41,9 @@ function interpolate(points,t){
 }
 function update(){
   const t=Math.min(step,routePoints.length-1),target=interpolate(routePoints,t),unit=interpolate(unitPoints,Math.max(0,t-.35));
-  targetMarker.setLatLng(target);unitMarker.setLatLng(unit);\n  unitMarker.setOpacity(unitVisible && !satelliteOnly ? 1 : 0);\n  if(trail.length===0 || map.distance(trail[trail.length-1],target)>250){trail.push(target);if(trail.length>8)trail.shift();routeLine.setLatLngs(trail);}
+  targetMarker.setLatLng(target);unitMarker.setLatLng(unit);
+  unitMarker.setOpacity(unitVisible && !satelliteOnly ? 1 : 0);
+  if(trail.length===0 || map.distance(trail[trail.length-1],target)>250){trail.push(target);if(trail.length>8)trail.shift();routeLine.setLatLngs(trail);}
   unitLine.addLatLng(unit);
   const range=(unitVisible && !satelliteOnly)?distanceKm(target,unit):null;
   $('rangeValue').textContent=range===null?'—':range.toFixed(1);
@@ -91,7 +93,9 @@ $('startMission').addEventListener('click',start);
 $('pauseMission').addEventListener('click',pause);
 $('resetMission').addEventListener('click',reset);
 $('afghanistanView').addEventListener('click',()=>{map.fitBounds(L.latLngBounds(routePoints).pad(.22));$('afghanistanView').classList.add('selected');$('worldView').classList.remove('selected');});
-$('worldView').addEventListener('click',()=>{map.setView([25,50],2);$('worldView').classList.add('selected');$('afghanistanView').classList.remove('selected');});\n$('toggleUnit').addEventListener('click',()=>{unitVisible=!unitVisible;$('unitVisibility').textContent=unitVisible?'VISIBLE':'HIDDEN';$('toggleUnit').textContent=unitVisible?'HIDE PURSUER':'SHOW PURSUER';unitMarker.setOpacity(unitVisible&&!satelliteOnly?1:0);$('unitState').textContent=unitVisible&&!satelliteOnly?'PURSUIT':'HIDDEN';addFeed(unitVisible?'Pursuit unit made visible.':'Pursuit unit hidden by operator.');update();});\n$('satelliteMode').addEventListener('click',()=>{satelliteOnly=!satelliteOnly;$('satelliteMode').textContent='SATELLITE ONLY: '+(satelliteOnly?'ON':'OFF');unitMarker.setOpacity(unitVisible&&!satelliteOnly?1:0);$('unitSpeed').textContent=satelliteOnly?'—':(step?'86':'0');$('unitState').textContent=satelliteOnly?'SATELLITE ONLY':'PURSUIT';addFeed(satelliteOnly?'Fictional satellite-only observation enabled.':'Satellite-only observation disabled.');update();});
+$('worldView').addEventListener('click',()=>{map.setView([25,50],2);$('worldView').classList.add('selected');$('afghanistanView').classList.remove('selected');});
+$('toggleUnit').addEventListener('click',()=>{unitVisible=!unitVisible;$('unitVisibility').textContent=unitVisible?'VISIBLE':'HIDDEN';$('toggleUnit').textContent=unitVisible?'HIDE PURSUER':'SHOW PURSUER';unitMarker.setOpacity(unitVisible&&!satelliteOnly?1:0);$('unitState').textContent=unitVisible&&!satelliteOnly?'PURSUIT':'HIDDEN';addFeed(unitVisible?'Pursuit unit made visible.':'Pursuit unit hidden by operator.');update();});
+$('satelliteMode').addEventListener('click',()=>{satelliteOnly=!satelliteOnly;$('satelliteMode').textContent='SATELLITE ONLY: '+(satelliteOnly?'ON':'OFF');unitMarker.setOpacity(unitVisible&&!satelliteOnly?1:0);$('unitSpeed').textContent=satelliteOnly?'—':(step?'86':'0');$('unitState').textContent=satelliteOnly?'SATELLITE ONLY':'PURSUIT';addFeed(satelliteOnly?'Fictional satellite-only observation enabled.':'Satellite-only observation disabled.');update();});
 function clock(){ $('clock').textContent=new Date().toISOString().slice(11,19)+'Z'; }
 clock();setInterval(clock,1000);update();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
