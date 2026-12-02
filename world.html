@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d13">
+<title>SENTINEL-X // OPEN WORLD</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+:root{color-scheme:dark;--cyan:#65e6df;--gold:#e6b96d;--panel:#07121cdd}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a21;color:#eaf2f4;font-family:Arial,system-ui,sans-serif;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font-size:12px;letter-spacing:3px;font-weight:900;text-shadow:0 2px 8px #000}.brand span{color:var(--cyan)}.tag{font-size:8px;letter-spacing:1.5px;color:#b8c9ce;margin-top:4px}
+.status{background:var(--panel);border:1px solid #6bd5d355;padding:8px 11px;min-width:126px;text-align:right;backdrop-filter:blur(8px)}.status small{display:block;color:#9db2b9;font-size:8px;letter-spacing:1.2px}.status b{font:12px monospace;color:var(--cyan)}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:12px}.mission{max-width:min(340px,65vw);background:var(--panel);border-left:2px solid var(--gold);padding:9px 12px;backdrop-filter:blur(8px)}.mission small{color:var(--gold);font-size:8px;letter-spacing:1.5px}.mission b{display:block;font-size:12px;margin:4px 0}.mission p{margin:0;color:#b4c4c9;font-size:10px;line-height:1.4}
+.hint{font-size:9px;color:#e0e8e8;text-shadow:0 2px 5px #000;text-align:right;max-width:170px}
+#touch{position:fixed;inset:auto 0 24px 0;display:none;justify-content:space-between;align-items:flex-end;padding:0 18px;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}
+.pad button,.action{border:1px solid #8be5df77;background:#07141dcc;color:#fff;border-radius:12px;font-size:17px;font-weight:bold;backdrop-filter:blur(8px);touch-action:none}
+.pad button:active,.action:active{background:#1c7779}
+.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+.action{width:68px;height:68px;border-radius:50%;font-size:10px;letter-spacing:1px;pointer-events:auto}
+#intro{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(110deg,#07121aeF,#07121a88),radial-gradient(ellipse at 70% 40%,#39716a55,transparent 60%);z-index:5;padding:24px}
+.intro-card{width:min(520px,100%);border:1px solid #6be0d455;background:#07121aeF;padding:clamp(22px,5vw,42px);box-shadow:0 24px 90px #0009}
+.kicker{font-size:9px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(34px,9vw,62px);letter-spacing:5px;margin:12px 0 5px}h1 span{color:var(--cyan)}.sub{color:#9db3bb;font-size:11px;letter-spacing:2px}.intro-card p{color:#c2d0d3;font-size:13px;line-height:1.65;margin:22px 0}
+#start{border:1px solid var(--cyan);background:#15575a;color:#fff;padding:14px 20px;font-weight:900;letter-spacing:2px;width:100%;font-size:12px}
+.controls-note{font-size:9px!important;color:#829ba3!important;margin:13px 0 0!important}
+#toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#07141deF;border:1px solid #6bd5d388;padding:10px 15px;color:#e9f7f5;font-size:11px;letter-spacing:.7px;display:none;z-index:4;text-align:center;max-width:85vw}
+@media(pointer:coarse),(max-width:760px){#touch{display:flex}.bottom{padding-bottom:150px}.hint{display:none}.status{min-width:112px}.mission{max-width:62vw}.mission p{font-size:9px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud">
+ <div class="top"><div><div class="brand">SENTINEL<span>-X</span></div><div class="tag">OPEN WORLD // FIELD SIMULATION</div></div><div class="status"><small id="modeLabel">ON FOOT</small><b id="speed">0 KM/H</b></div></div>
+ <div class="bottom"><div class="mission"><small>ACTIVE OBJECTIVE</small><b id="objective">REACH THE SIGNAL BEACON</b><p id="missionText">Explore the valley. Find the vehicle and reach the marked signal point.</p></div><div class="hint" id="hint">WASD / ARROWS · E ENTER VEHICLE · SHIFT RUN</div></div>
+</div>
+<div id="touch"><div class="pad"><button class="up" data-key="forward">▲</button><button class="left" data-key="left">◀</button><button class="down" data-key="back">▼</button><button class="right" data-key="right">▶</button></div><button class="action" id="action">ENTER<br>VEHICLE</button></div>
+<div id="toast"></div>
+<div id="intro"><div class="intro-card"><div class="kicker">A NEW SIMULATION EXPERIENCE</div><h1>SENTINEL<span>-X</span></h1><div class="sub">OPEN WORLD // AFGHANISTAN THEATER</div><p>Enter a fictional 3D valley. Explore a living environment, take control of a vehicle and complete your first field objective.</p><button id="start">ENTER THE WORLD</button><p class="controls-note">Prototype 01 · Third-person exploration · Mobile touch controls supported · Fictional gameplay only</p></div></div>
+<script type="module" src="./world.js"></script>
+</body></html>
