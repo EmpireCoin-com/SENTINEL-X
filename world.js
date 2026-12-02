@@ -62,7 +62,8 @@ const clock=new THREE.Clock();let cameraYaw=0;
 function update(dt){
  const forward=axis('KeyW','KeyS',touch.forward,touch.back),steer=axis('KeyD','KeyA',touch.right,touch.left);
  if(inCar){
-  const throttle=forward,brake=axis('KeyS','KeyW',touch.back,false);
+  const throttle=(down('KeyW')||touch.forward?1:0)-(down('KeyS')||touch.back?1:0);
+  const brake=down('Space')?1:0;
   car.userData.speed+=throttle*18*dt;car.userData.speed-=brake*25*dt;car.userData.speed*=Math.pow(.985,dt*60);car.userData.speed=THREE.MathUtils.clamp(car.userData.speed,-10,34);
   car.userData.yaw-=steer*dt*(.9+Math.abs(car.userData.speed)*.025)*Math.sign(car.userData.speed||1);
   car.rotation.y=car.userData.yaw;car.position.x+=Math.sin(car.userData.yaw)*car.userData.speed*dt;car.position.z+=Math.cos(car.userData.yaw)*car.userData.speed*dt;
