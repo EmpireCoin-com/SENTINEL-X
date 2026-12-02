@@ -37,7 +37,8 @@ async function loadOwnedDevice(){
     deviceId=data.id;
     $('codename').value=data.codename;
     $('start').disabled=!!data.sharing_enabled;
-    setStatus(data.sharing_enabled?'SHARING ENABLED':'DEVICE REGISTERED');
+    $('stop').disabled=!data.sharing_enabled;
+    setStatus(data.sharing_enabled?'SHARING ENABLED · RESTART REQUIRED':'DEVICE REGISTERED');
     authMessage('Device '+data.codename+' is registered to this account.');
   } else {
     deviceId=null;
