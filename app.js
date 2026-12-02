@@ -1,14 +1,22 @@
 const SUPABASE_URL = 'https://hjmjkfwmfyfuaulhxzre.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_F38gKNbSylGqM2vZufrXDA_06zTicMh';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
 
+if (!window.supabase || !window.L) {
+  const missing = [!window.supabase ? 'Supabase connection library' : '', !window.L ? 'map library' : ''].filter(Boolean).join(' and ');
+  $('authMessage').textContent = missing + ' did not load. Check your internet connection, then refresh this page.';
+  $('sendLink').addEventListener('click', () => {
+    $('authMessage').textContent = missing + ' is unavailable, so sign-in cannot start yet. Refresh the page after checking your connection.';
+  });
+  $('sendLink').disabled = false;
+} else {
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const map = L.map('map', { zoomControl:true }).setView([34.5553,69.2075], 6);
 const roads = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 let gpsWatch = null, ownMarker = null, demoMarker = null, accuracyCircle = null;
 let currentUser = null, deviceId = null;
-const $ = id => document.getElementById(id);
 function setStatus(status){ $('gpsStatus').textContent=status; }
 function authMessage(message){ $('authMessage').textContent=message; }
 
@@ -51,9 +59,15 @@ $('sendLink').addEventListener('click', async () => {
   const email=$('email').value.trim();
   if(!email){alert('Enter your email address.');return;}
   $('sendLink').disabled=true;
-  const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href.split('#')[0]}});
-  $('sendLink').disabled=false;
-  authMessage(error?'Could not send sign-in link: '+error.message:'Sign-in link sent. Open the email on this device to finish signing in.');
+  authMessage('Sending sign-in link…');
+  try {
+    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href.split('#')[0]}});
+    authMessage(error?'Could not send sign-in link: '+error.message:'Sign-in link sent. Check your inbox and spam folder.');
+  } catch (err) {
+    authMessage('Sign-in request failed: '+(err?.message || 'Network error. Check your connection and try again.'));
+  } finally {
+    $('sendLink').disabled=false;
+  }
 });
 $('signOut').addEventListener('click', async () => {
   if(gpsWatch!==null) stopSharing();
@@ -132,3 +146,5 @@ db.auth.onAuthStateChange((_event,session)=>{
 });
 refreshSession();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+}
