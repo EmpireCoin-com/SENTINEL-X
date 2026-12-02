@@ -36,6 +36,7 @@
         <div class="asset-row"><span class="asset-icon target-icon">T</span><div class="asset-info"><b>PHANTOM-01</b><small>SIMULATED CONTACT</small></div><span class="asset-state" id="targetState">IDLE</span></div>
         <div class="asset-row"><span class="asset-icon unit-icon">I</span><div class="asset-info"><b>INTERCEPTOR-03</b><small>SIMULATED PURSUIT UNIT</small></div><span class="asset-state cyan" id="unitState">READY</span></div>
       </section>
+      <section class="module"><div class="module-head"><span>TRACKING MODE</span><i>03</i></div><div class="status-line"><span>PHYSICAL PURSUIT UNIT</span><b id="unitVisibility">VISIBLE</b></div><div class="control-buttons"><button id="toggleUnit">HIDE PURSUER</button><button id="satelliteMode">SATELLITE ONLY: OFF</button></div><div class="module-note">Satellite-only mode is a fictional sensor overlay; no live satellite feed is used.</div></section>
       <section class="module telemetry">
         <div class="module-head"><span>LIVE TELEMETRY</span><i>03</i></div>
         <div class="metric-grid">
@@ -52,7 +53,7 @@
       <div id="map"></div>
       <div class="map-watermark">SENTINEL-X <small>TACTICAL SIMULATION GRID</small></div>
       <div class="map-controls"><button id="afghanistanView" class="selected">AFGHANISTAN</button><button id="worldView">WORLD VIEW</button></div>
-      <div class="map-legend"><span><i class="legend-target"></i> SIMULATED CONTACT</span><span><i class="legend-unit"></i> PURSUIT UNIT</span><span><i class="legend-route"></i> PROJECTED PATH</span></div>
+      <div class="map-legend"><span><i class="legend-target"></i> SIMULATED CONTACT</span><span><i class="legend-unit"></i> PURSUIT UNIT</span><span><i class="legend-route"></i> RECENT TRACE</span></div>
       <div class="map-disclaimer">ALL TRACKS, COORDINATES AND EVENTS ARE FICTIONAL. NO REAL PERSON OR DEVICE IS BEING TRACKED.</div>
     </section>
     <aside class="right-rail">
@@ -74,7 +75,7 @@
       </section>
     </aside>
   </main>
-  <footer><span>SX / GEOSPATIAL OPERATIONS NETWORK</span><span>BUILD 0.2.0 // FICTIONAL TRAINING ENVIRONMENT</span><span>© SENTINEL-X</span></footer>
+  <footer><span>SX / GEOSPATIAL OPERATIONS NETWORK</span><span>BUILD 0.3.0 // FICTIONAL TRAINING ENVIRONMENT</span><span>© SENTINEL-X</span></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./app.js"></script>
 </body>
