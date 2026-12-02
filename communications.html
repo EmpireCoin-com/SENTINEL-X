@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e16">
+<title>SENTINEL-X // VOICE COMMUNICATIONS</title>
+<style>
+:root{--bg:#070d14;--panel:#0d1925;--line:#294253;--cyan:#50d5dc;--gold:#e2b66f;--red:#ff626a;--muted:#8aa0af;--text:#e1ebf0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#122638 0,#070d14 65%);color:var(--text);font:14px/1.5 Arial,system-ui,sans-serif;min-height:100vh}.top{height:62px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263b4b;background:#09131ddd}.brand{font-weight:900;letter-spacing:2px;text-decoration:none;color:#e8f2f5}.brand span{color:var(--cyan)}.top a:last-child{color:#91abb9;text-decoration:none;font-size:10px;letter-spacing:1px}.wrap{max-width:900px;margin:30px auto;padding:0 16px}.eyebrow{color:var(--cyan);font:10px monospace;letter-spacing:2px}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 20px}.heading h1{font-size:clamp(22px,4vw,34px);letter-spacing:2px;margin:0}.flag{color:var(--gold);border:1px solid #725633;padding:5px 8px;font:9px monospace;white-space:nowrap}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.panel{background:linear-gradient(145deg,#101e2b,#0a141e);border:1px solid var(--line);padding:18px;box-shadow:0 14px 40px #0005}.operator{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font:20px monospace;box-shadow:0 0 22px #50d5dc22}.operator h2{font-size:15px;letter-spacing:1px;margin:0}.operator p{margin:4px 0 0;color:var(--muted);font-size:11px}.wave{height:105px;display:flex;align-items:center;justify-content:center;gap:5px;margin:18px 0;background:#08131d;border:1px solid #203748;overflow:hidden}.wave i{display:block;width:4px;height:12px;background:#377f8c;border-radius:4px;opacity:.7}.wave.active i{animation:pulse .75s ease-in-out infinite alternate}.wave.active i:nth-child(3n){animation-delay:.2s}.wave.active i:nth-child(4n){animation-delay:.4s}@keyframes pulse{to{height:66px;background:var(--cyan);opacity:1}}.status{font:10px monospace;color:var(--cyan);min-height:18px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.actions button{padding:13px 8px;border:1px solid #38586b;background:#142736;color:#dceaf0;font-size:10px;letter-spacing:1px;cursor:pointer}.actions button.primary{grid-column:1/-1;background:#16434a;border-color:#32838a;color:#b6ffff}.actions button.end{border-color:#74383d;color:#ff9ca1}.actions button:disabled{opacity:.35;cursor:not-allowed}.transcript{height:235px;overflow:auto;background:#08131d;border:1px solid #203748;padding:12px;font-size:12px}.line{padding:8px 0;border-bottom:1px solid #1a2d3a}.line b{display:block;font:9px monospace;letter-spacing:1px;margin-bottom:3px;color:var(--cyan)}.line.user b{color:var(--gold)}.small{font-size:10px;color:var(--muted);line-height:1.6}.section-title{font:10px monospace;letter-spacing:1.5px;color:#a9bdc9;margin:0 0 12px}.disclaimer{margin-top:12px;padding:10px 12px;border-left:2px solid var(--gold);background:#211b12;color:#c6ad83;font-size:10px;line-height:1.6}.footer{text-align:center;color:#587080;font:9px monospace;letter-spacing:1px;padding:25px 10px}@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.top{padding:0 10px}.panel{padding:14px}.transcript{height:190px}.heading{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html">SENTINEL<span>-X</span></a><a href="./live-map.html">RETURN TO LIVE MAP ↗</a></header>
+<main class="wrap">
+<div class="eyebrow">SECURE SIMULATION NETWORK / AUDIO CHANNEL 01</div>
+<div class="heading"><h1>FOREIGN INTELLIGENCE LINK</h1><span class="flag">FICTIONAL CHANNEL</span></div>
+<div class="grid">
+<section class="panel">
+<div class="operator"><div class="avatar">NS</div><div><h2>NORTHSTAR COMMAND</h2><p>Senior liaison officer · Persian voice channel</p></div></div>
+<div class="wave" id="wave" aria-label="Audio activity"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="status" id="status" aria-live="polite">CHANNEL STANDBY · READY TO CONNECT</div>
+<div class="actions"><button class="primary" id="connect">▶ ESTABLISH VOICE LINK</button><button id="mic" disabled>🎙 SPEAK</button><button class="end" id="end" disabled>■ END CALL</button></div>
+<p class="small">Speak naturally in Persian. The browser will convert your speech to text, and the simulated liaison will answer aloud when a Persian voice is available on your device.</p>
+<div class="disclaimer">PROTOTYPE NOTICE: This first-stage demo uses your browser's speech recognition and text-to-speech. Replies are scenario-driven, not yet generated by a live conversational AI service. No audio is stored or sent to an intelligence organization.</div>
+</section>
+<section class="panel">
+<h3 class="section-title">LIVE COMMUNICATION TRANSCRIPT</h3>
+<div class="transcript" id="transcript" aria-live="polite"><div class="line"><b>NORTHSTAR COMMAND</b>ارتباط امن شبیه‌سازی‌شده آماده است. برای آغاز تماس، دکمه برقراری ارتباط را انتخاب کنید.</div></div>
+<h3 class="section-title" style="margin-top:18px">CHANNEL PARAMETERS</h3>
+<p class="small">LANGUAGE: Persian (Dari / Iranian blend)<br>VOICE PROFILE: Realistic · Serious · Formal<br>NETWORK: Fictional simulation only<br>CALL SIGN: NORTHSTAR-01</p>
+</section>
+</div>
+</main>
+<div class="footer">SENTINEL-X // FICTIONAL INTELLIGENCE TRAINING ENVIRONMENT</div>
+<script>
+const $=id=>document.getElementById(id);let recognition=null,connected=false,listening=false;
+const transcript=$('transcript');
+function log(who,msg,user=false){const d=document.createElement('div');d.className='line'+(user?' user':'');const b=document.createElement('b');b.textContent=who;const t=document.createElement('span');t.textContent=msg;d.append(b,t);transcript.append(d);transcript.scrollTop=transcript.scrollHeight;}
+function setStatus(s){$('status').textContent=s;}
+function chooseReply(text){const t=text.toLowerCase();if(/گزارش|وضعیت|هدف|موقعیت/.test(t))return 'فرمانده، گزارش دریافت شد. در سناریوی فعلی، هدف خیالی در مسیر تعیین‌شده حرکت می‌کند. آخرین داده‌های شبیه‌سازی روی نقشه شما قابل مشاهده است. دستور بعدی شما چیست؟';if(/مأموریت|عملیات|شروع|آغاز/.test(t))return 'متوجه شدم. کانال عملیاتی آماده است. لطفاً مأموریت مورد نظر را از مرکز فرماندهی انتخاب کنید تا جزئیات سناریو برای شما نمایش داده شود.';if(/خطر|تهدید|هشدار/.test(t))return 'در حال حاضر هشدار بحرانی ثبت نشده است. این وضعیت فقط بر اساس رویدادهای ساختگی بازی تولید شده است.';if(/خداحافظ|پایان|قطع/.test(t))return 'دریافت شد فرمانده. از همکاری شما سپاسگزارم. کانال تا دستور بعدی در حالت آماده‌باش قرار می‌گیرد.';return 'پیام شما دریافت شد فرمانده. لطفاً جزئیات بیشتری بفرمایید؛ آیا درباره گزارش هدف، وضعیت مأموریت یا هماهنگی با واحد همکار صحبت می‌کنید؟';}
+function speak(text){if(!('speechSynthesis'in window)){setStatus('TEXT RESPONSE ONLY · SPEECH NOT SUPPORTED');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fa-IR';u.rate=.91;u.pitch=.92;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^fa(-|_)/i.test(x.lang))||voices.find(x=>/persian|farsi/i.test(x.name));if(v)u.voice=v;u.onstart=()=>$('wave').classList.add('active');u.onend=()=>$('wave').classList.remove('active');u.onerror=()=>$('wave').classList.remove('active');speechSynthesis.speak(u);}
+function reply(text){const answer=chooseReply(text);log('NORTHSTAR COMMAND',answer);speak(answer);}
+function setupRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setStatus('MIC SPEECH RECOGNITION NOT SUPPORTED IN THIS BROWSER');return null;}const r=new SR();r.lang='fa-IR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>{listening=true;$('wave').classList.add('active');$('mic').textContent='● LISTENING…';setStatus('LISTENING · SPEAK IN PERSIAN');};r.onresult=e=>{const text=e.results[0][0].transcript;log('YOU',text,true);reply(text);};r.onerror=e=>{setStatus('MICROPHONE ERROR · '+e.error.toUpperCase());};r.onend=()=>{listening=false;$('wave').classList.remove('active');$('mic').textContent='🎙 SPEAK';if(connected)setStatus('CHANNEL ACTIVE · READY');};return r;}
+$('connect').onclick=()=>{connected=true;$('connect').disabled=true;$('mic').disabled=false;$('end').disabled=false;recognition=setupRecognition();setStatus('VOICE LINK ESTABLISHED · NORTHSTAR-01');log('NORTHSTAR COMMAND','فرمانده، صدای شما را می‌شنوم. ارتباط برقرار شد. بفرمایید، چه گزارشی نیاز دارید؟');speak('فرمانده، صدای شما را می‌شنوم. ارتباط برقرار شد. بفرمایید، چه گزارشی نیاز دارید؟');};
+$('mic').onclick=()=>{if(!connected)return;if(!recognition)recognition=setupRecognition();if(!recognition){setStatus('VOICE INPUT UNAVAILABLE');return;}if(listening){recognition.stop();return;}try{recognition.start();}catch(e){setStatus('MICROPHONE BUSY · TRY AGAIN');}};
+$('end').onclick=()=>{connected=false;if(recognition&&listening)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('wave').classList.remove('active');$('connect').disabled=false;$('mic').disabled=true;$('end').disabled=true;setStatus('CHANNEL CLOSED');log('SYSTEM','ارتباط شبیه‌سازی‌شده توسط فرمانده پایان یافت.');};
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+</script>
+</body></html>
