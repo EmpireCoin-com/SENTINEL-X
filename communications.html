@@ -26,7 +26,7 @@
 <div class="operator"><div class="avatar" id="avatar">NS</div><div><h2 id="agencyName">NORTHSTAR COMMAND</h2><p id="agencyRole">Senior liaison officer · Persian voice channel</p></div></div>
 <div class="wave" id="wave" aria-label="Audio activity"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="status" id="status" aria-live="polite">CHANNEL STANDBY · READY TO CONNECT</div>
-<div class="actions"><button class="primary" id="connect">▶ ESTABLISH VOICE LINK</button><button id="mic" disabled>🎙 SPEAK</button><button class="end" id="end" disabled>■ END CALL</button><button id="incoming">↘ SIMULATE INCOMING CALL</button></div>
+<div class="actions"><button class="primary" id="connect">▶ ESTABLISH VOICE LINK</button><button id="mic" disabled>🎙 SPEAK</button><button class="end" id="end" disabled>■ END CALL</button><button id="incoming">↘ SIMULATE INCOMING CALL</button><button id="testVoice">♫ TEST PERSIAN VOICE</button></div>
 <div class="turnstile-wrap" style="margin:14px 0 8px;padding:10px;background:#08131d;border:1px solid #294253"><div class="small" style="margin-bottom:8px">SECURITY CHECK · Complete the anti-bot verification before sending each message.</div><div class="cf-turnstile" data-sitekey="0x4AAAAAAGdQKyPScw-FFBsC" data-theme="dark" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileError"></div></div>
 <div style="display:flex;gap:7px;margin-top:10px"><input id="typed" aria-label="Type Persian message" placeholder="اگر میکروفون کار نکرد، فارسی تایپ کنید…" style="min-width:0;flex:1;padding:11px;background:#08131d;border:1px solid #294253;color:#e1ebf0"><button id="send" style="padding:10px 14px;background:#173b45;border:1px solid #3d9ba0;color:#dff">SEND</button></div>
 <p class="small">Speak or type naturally in Persian. Your browser converts speech to text; the live AI liaison responds in Persian and the browser reads the answer aloud when a Persian voice is available.</p>
@@ -60,7 +60,19 @@ function setAgency(id){activeAgency=id;const a=agencies[id];$('avatar').textCont
 $('agency').addEventListener('change',e=>{setAgency(e.target.value);if(connected){log('SYSTEM','کانال به '+agencies[activeAgency].name+' تغییر یافت.');speak('کانال ارتباطی به '+agencies[activeAgency].name+' منتقل شد.');}});setAgency(activeAgency);
 function log(who,msg,user=false){const d=document.createElement('div');d.className='line'+(user?' user':'');const b=document.createElement('b');b.textContent=who;const t=document.createElement('span');t.textContent=msg;d.append(b,t);transcript.append(d);transcript.scrollTop=transcript.scrollHeight;}
 function setStatus(s){$('status').textContent=s;}
-function speak(text){if(!('speechSynthesis'in window)){setStatus('TEXT RESPONSE ONLY · SPEECH NOT SUPPORTED');return;}speechSynthesis.cancel();const a=agencies[activeAgency];const u=new SpeechSynthesisUtterance(text);u.lang='fa-IR';u.rate=a.voiceRate;u.pitch=a.pitch;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^fa(-|_)/i.test(x.lang))||voices.find(x=>/persian|farsi/i.test(x.name));if(v)u.voice=v;u.onstart=()=>$('wave').classList.add('active');u.onend=()=>$('wave').classList.remove('active');u.onerror=()=>$('wave').classList.remove('active');speechSynthesis.speak(u);}
+function speak(text){
+ if(!('speechSynthesis'in window)){setStatus('TEXT RESPONSE ONLY · SPEECH NOT SUPPORTED');return;}
+ const engine=window.speechSynthesis;engine.cancel();engine.resume();
+ const a=agencies[activeAgency];const u=new SpeechSynthesisUtterance(text);
+ u.lang='fa-IR';u.rate=a.voiceRate;u.pitch=a.pitch;u.volume=1;
+ const voices=engine.getVoices();
+ const v=voices.find(x=>/^fa(-|_)/i.test(x.lang))||voices.find(x=>/persian|farsi/i.test(x.name));
+ if(v)u.voice=v;
+ u.onstart=()=>{$('wave').classList.add('active');setStatus('VOICE OUTPUT ACTIVE · '+(v?v.name:'DEVICE DEFAULT VOICE'));};
+ u.onend=()=>{$('wave').classList.remove('active');};
+ u.onerror=e=>{$('wave').classList.remove('active');setStatus('VOICE ERROR · '+e.error.toUpperCase()+' · CHECK DEVICE TEXT-TO-SPEECH');};
+ engine.speak(u);
+}
 async function reply(text){
  const clean=String(text||'').trim();
  if(!clean)return;
@@ -86,6 +98,7 @@ async function reply(text){
  }
 }
 function setupRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setStatus('MIC SPEECH RECOGNITION NOT SUPPORTED IN THIS BROWSER');return null;}const r=new SR();r.lang='fa-IR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>{listening=true;$('wave').classList.add('active');$('mic').textContent='● LISTENING…';setStatus('LISTENING · SPEAK IN PERSIAN');};r.onresult=e=>{const text=e.results[0][0].transcript;log('YOU',text,true);reply(text);};r.onerror=e=>{setStatus('MICROPHONE ERROR · '+e.error.toUpperCase());};r.onend=()=>{listening=false;$('wave').classList.remove('active');$('mic').textContent='🎙 SPEAK';if(connected)setStatus('CHANNEL ACTIVE · READY');};return r;}
+$('testVoice').onclick=()=>{if(!('speechSynthesis'in window)){setStatus('TEXT-TO-SPEECH NOT SUPPORTED');return;}const voices=speechSynthesis.getVoices();const fa=voices.filter(v=>/^fa(-|_)/i.test(v.lang)||/persian|farsi/i.test(v.name));log('VOICE TEST',fa.length?'صدای فارسی پیدا شد: '+fa.map(v=>v.name).join('، '):'صدای فارسی در دستگاه پیدا نشد؛ صدای پیش‌فرض دستگاه آزمایش می‌شود.');speak('آزمایش صدا. فرمانده، اگر این جمله را می‌شنوید، خروجی صوتی فعال است.');};
 $('connect').onclick=()=>{connected=true;$('connect').disabled=true;$('mic').disabled=false;$('end').disabled=false;recognition=setupRecognition();setStatus('VOICE LINK ESTABLISHED · '+activeAgency.toUpperCase());log(agencies[activeAgency].name,agencies[activeAgency].opening);speak(agencies[activeAgency].opening);};
 $('mic').onclick=()=>{if(!connected)return;if(!recognition)recognition=setupRecognition();if(!recognition){setStatus('VOICE INPUT UNAVAILABLE');return;}if(listening){recognition.stop();return;}try{recognition.start();}catch(e){setStatus('MICROPHONE BUSY · TRY AGAIN');}};
 $('end').onclick=()=>{connected=false;if(recognition&&listening)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();$('wave').classList.remove('active');$('connect').disabled=false;$('mic').disabled=true;$('end').disabled=true;setStatus('CHANNEL CLOSED');log('SYSTEM','ارتباط شبیه‌سازی‌شده توسط فرمانده پایان یافت.');};
