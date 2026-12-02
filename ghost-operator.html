@@ -24,6 +24,18 @@ nav{display:grid;gap:6px}.navbtn{width:100%;text-align:left;padding:11px 10px;ba
 .disclaimer{font:8px/1.6 monospace;color:#7f95a3;border-top:1px solid #203342;padding:10px 14px;text-align:center}
 @media(max-width:980px){.shell{grid-template-columns:175px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.right .panel{margin:0}.dossier{grid-template-columns:1fr}.suspect{display:grid;grid-template-columns:58px 1fr;gap:8px}.portrait{height:58px;grid-row:span 3;margin:0}.suspect p{min-height:0;margin:0}}
 @media(max-width:680px){header{height:58px;padding:0 10px}.topmeta .status{display:none}.shell{display:flex;flex-direction:column;padding:8px;gap:8px}.left{display:contents}.left .panel:first-child{order:0}.left nav{grid-template-columns:repeat(3,1fr)}.navbtn{text-align:center;padding:10px 3px;font-size:8px}.left .panel:nth-child(2){order:1}.center{order:2}.right{order:3;display:flex;flex-direction:column}.right .panel{margin:0}.mapbox{min-height:310px}.mapbox canvas{height:310px}.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.dossier{grid-template-columns:1fr}.workspace-head h2{font-size:14px}.tag{font-size:7px}.disclaimer{margin-top:8px}}
+
+.field-stage{position:relative;border:1px solid #355365;background:#07111a;overflow:hidden}
+#field3d{display:block;width:100%;height: min(62vh,520px);min-height:330px;touch-action:none;background:#0a1720}
+.field-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font:8px monospace;color:#c6d7dc;text-shadow:0 1px 4px #000}
+.field-hud span{background:#07111dcc;border:1px solid #42606c;padding:6px 8px}
+.field-controls{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:10px}
+.joystick{width:126px;height:126px;border:1px solid #54717d;border-radius:50%;background:#0b1a24cc;position:relative;touch-action:none;flex:none}
+.joy-knob{position:absolute;width:48px;height:48px;left:38px;top:38px;border-radius:50%;background:#28505a;border:1px solid #83d8d0;box-shadow:0 0 16px #66d9d244}
+.field-actions{display:grid;grid-template-columns:repeat(2,minmax(90px,1fr));gap:7px}
+.field-actions .btn{min-height:42px}
+.field-caption{font:9px/1.6 monospace;color:#9eb2bd;margin-top:9px}
+@media(max-width:680px){#field3d{height:54vh;min-height:300px}.joystick{width:112px;height:112px}.joy-knob{left:32px;top:32px}.field-controls{align-items:center}}
 </style>
 </head>
 <body>
@@ -32,7 +44,7 @@ nav{display:grid;gap:6px}.navbtn{width:100%;text-align:left;padding:11px 10px;ba
 <aside class="left">
 <section class="panel"><div class="section-title">OPERATIONS MENU <i>01</i></div><nav>
 <button class="navbtn active" data-tab="command"><span>01</span> COMMAND</button>
-<button class="navbtn" data-tab="drone"><span>02</span> DRONE VIEW</button>
+<button class="navbtn" data-tab="drone"><span>02</span> DRONE VIEW</button><button class="navbtn" data-tab="field"><span>02</span> FIELD OPS</button>
 <button class="navbtn" data-tab="dossiers"><span>03</span> DOSSIERS</button>
 <button class="navbtn" data-tab="comms"><span>04</span> SECURE COMMS</button>
 <button class="navbtn" data-tab="decisions"><span>05</span> DECISIONS</button>
@@ -40,6 +52,12 @@ nav{display:grid;gap:6px}.navbtn{width:100%;text-align:left;padding:11px 10px;ba
 <section class="panel"><div class="section-title">ACTIVE OPERATION <i>SX-01</i></div><div class="mission-card"><small>CLASSIFIED STORYLINE</small><b>THE PRISM FILE</b><p>Find the source of a leak inside the fictional agency before the evidence disappears.</p></div><div class="statline"><span>INTEL FRAGMENTS</span><b id="clueCount">0 / 3</b></div><div class="progress"><i id="clueBar"></i></div><div class="statline"><span>TRUST INDEX</span><b id="trust">50%</b></div><div class="statline"><span>CASE STATUS</span><b id="caseStatus">OPEN</b></div></section>
 </aside>
 <main class="center">
+<section class="workspace" id="tab-field">
+<div class="workspace-head"><div><h2>FIELD OPERATIONS // ECHO-2</h2><p>Third-person city simulation · Touch or keyboard movement</p></div><span class="tag">3D SCENE PROTOTYPE</span></div>
+<div class="field-stage"><canvas id="field3d" width="960" height="540"></canvas><div class="field-hud"><span id="fieldViewLabel">VIEW: THIRD PERSON</span><span id="fieldObjective">OBJECTIVE: REACH THE MARKED OBSERVATION POINT</span></div></div>
+<div class="field-controls"><div class="joystick" id="joystick" aria-label="Movement joystick"><div class="joy-knob" id="joyKnob"></div></div><div class="field-actions"><button class="btn" id="viewSwitch">SWITCH TO DRONE VIEW</button><button class="btn secondary" id="fieldInteract">INTERACT</button><button class="btn secondary" id="fieldRun">WALK / RUN: WALK</button><button class="btn warn" id="fieldReset">RESET POSITION</button></div></div>
+<div class="field-caption" id="fieldMessage">Move through the fictional rain-soaked NOVA-7 street. Reach the cyan marker to complete this training objective. Use the left control or W A S D / arrow keys.</div>
+</section>
 <section class="workspace active" id="tab-command">
 <div class="workspace-head"><div><h2>GLOBAL OPERATIONS ROOM</h2><p>Strategic overview // Fictional city-state simulation grid</p></div><span class="tag">SECTOR: NOVA-7</span></div>
 <div class="mapbox"><canvas id="map" width="1000" height="600"></canvas><div class="maplabel">NOVA-7 // SIMULATED THEATER MAP · NO LIVE TRACKING</div><div class="mapfoot"><span>GRID <strong>NX-04 / 19</strong> · WEATHER: NIGHT FOG</span><span id="contactState">CONTACT: UNCONFIRMED</span></div></div>
@@ -106,6 +124,31 @@ document.querySelectorAll('[data-trust]').forEach(b=>b.addEventListener('click',
 $('accuse').addEventListener('click',()=>{if(state.clues.length<3){$('evidenceLog').textContent+='\n\nASSESSMENT BLOCKED: collect all three evidence fragments before submitting.';feed('Assessment blocked: insufficient evidence.');return;}state.accused='unknown insider';$('evidenceLog').textContent+='\n\nFINAL ASSESSMENT: The evidence points to a compromised internal credential and a coordinated cover-up. No single profile can be conclusively identified. Further review required.';feed('Final assessment submitted: internal breach confirmed; identity unresolved.');update();save();});
 const choices=document.querySelectorAll('[data-decision]');function decide(v,automatic=false){if(state.decision)return;if(decisionTimerId)clearInterval(decisionTimerId);tone(automatic?330:740,.22,'triangle');state.decision=v;const outcomes={protect:['Witness safety prioritized. Echo-2 confirms the witness is safe. Trust +10.','protect',10],evidence:['Evidence secured. The file remains intact, but the witness goes into hiding. Trust +2.','evidence',2],cover:['The cover story delays public scrutiny, but internal trust drops. Trust -12.','cover',-12]};const o=outcomes[v];state.trust=Math.max(0,Math.min(100,state.trust+o[2]));$('decisionResult').textContent=o[0];choices.forEach(b=>b.disabled=true);$('decisionTimer').textContent=automatic?'00:00':'DECIDED';feed('Critical decision recorded: '+v.toUpperCase()+'.');update();save();}
 choices.forEach(b=>b.addEventListener('click',()=>decide(b.dataset.decision)));
+
+
+/* FIELD OPS: self-contained perspective 3D street simulation */
+const fc=$('field3d'),fx=fc.getContext('2d');let fp={x:0,z:0},fview='third',frun=false,joy={x:0,y:0},keys={},fcomplete=false;
+const blocks=[];for(let z=-12;z>-150;z-=18){blocks.push({x:-13,z,w:7,d:11,h:7+(Math.abs(z/18)%4)*2});blocks.push({x:13,z:z-7,w:8,d:12,h:9+(Math.abs(z/18)%3)*3});}
+const project=(x,y,z)=>{let camX=fview==='drone'?0:fp.x,camY=fview==='drone'?34:4.2,camZ=fview==='drone'?fp.z+1:fp.z+9;let depth=camZ-z;if(fview==='drone'){let s=11;return [fc.width/2+(x-camX)*s,fc.height/2+(z-fp.z)*s];}if(depth<1)return null;let f=500;return [fc.width/2+(x-camX)*f/depth,fc.height*.52+(camY-y)*f/depth];};
+function poly(points,fill,stroke){let p=points.map(v=>project(...v));if(p.some(v=>!v))return;fx.beginPath();fx.moveTo(...p[0]);p.slice(1).forEach(v=>fx.lineTo(...v));fx.closePath();fx.fillStyle=fill;fx.fill();if(stroke){fx.strokeStyle=stroke;fx.stroke();}}
+function drawField(){let w=fc.width,h=fc.height;fx.clearRect(0,0,w,h);let sky=fx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#08131f');sky.addColorStop(.62,'#263b45');sky.addColorStop(1,'#101b20');fx.fillStyle=sky;fx.fillRect(0,0,w,h);
+if(fview==='drone'){fx.fillStyle='#101e22';fx.fillRect(0,0,w,h);for(let x=-45;x<=45;x+=5)for(let z=fp.z-50;z<fp.z+50;z+=7){let q=project(x,0,z);if(q){fx.fillStyle=(Math.abs(x)%10<1)?'#34484a':'#24383c';fx.fillRect(q[0],q[1],4,4);}}poly([[-5,0,fp.z-60],[5,0,fp.z-60],[5,0,fp.z+60],[-5,0,fp.z+60]],'#263c40');}
+else{poly([[-40,0,40],[40,0,40],[40,0,-180],[-40,0,-180]],'#17252a');poly([[-5,0,40],[5,0,40],[5,0,-180],[-5,0,-180]],'#263238');for(let z=15;z>-170;z-=12){poly([[-.12,.03,z], [.12,.03,z],[.12,.03,z-5],[-.12,.03,z-5]],'#b8a879');}}
+blocks.forEach(b=>{let x=b.x,z=b.z,wid=b.w,d=b.d,hh=b.h;poly([[x,0,z],[x+wid,0,z],[x+wid,hh,z],[x,hh,z]],'#243944','#58717b');poly([[x+wid,0,z],[x+wid,0,z-d],[x+wid,hh,z-d],[x+wid,hh,z]],'#152b35','#3b5964');poly([[x,hh,z],[x+wid,hh,z],[x+wid,hh,z-d],[x,hh,z-d]],'#344e59');for(let yy=2;yy<hh;yy+=2.5)for(let xx=x+1;xx<x+wid;xx+=2){let q=project(xx,yy,z+.02);if(q&&q[0]>0&&q[0]<w){fx.fillStyle=(Math.floor(xx+yy)%3===0)?'#d6b77a':'#4d7b82';fx.globalAlpha=.55;fx.fillRect(q[0],q[1],Math.max(2,90/(Math.abs(z-fp.z)+9)),Math.max(3,100/(Math.abs(z-fp.z)+9)));fx.globalAlpha=1;}}});
+for(let i=0;i<13;i++){let z=-8-i*10,x=(i%2? -7:7);let q=project(x,0,z);if(q){fx.fillStyle='#9eb4b4';fx.fillRect(q[0]-3,q[1]-13,6,13);fx.fillStyle='#d4ad6d';fx.fillRect(q[0]-5,q[1]-17,10,7);}}
+let target=project(0,0,-65);if(target){fx.strokeStyle='#66d9d2';fx.lineWidth=3;fx.beginPath();fx.arc(target[0],target[1],18,0,Math.PI*2);fx.stroke();fx.fillStyle='#9af1e9';fx.font='13px monospace';fx.fillText('OBSERVATION POINT',target[0]+22,target[1]-12);}
+if(fview==='third'){let p=project(fp.x,0,fp.z);if(p){fx.fillStyle='#070d12';fx.beginPath();fx.ellipse(p[0],p[1]-18,10,19,0,0,Math.PI*2);fx.fill();fx.fillStyle='#263b47';fx.fillRect(p[0]-7,p[1]-39,14,22);fx.fillStyle='#d7b477';fx.beginPath();fx.arc(p[0],p[1]-43,7,0,Math.PI*2);fx.fill();}}
+fx.fillStyle='#b5c8cb';fx.font='12px monospace';fx.fillText('NOVA-7 / RAIN SIMULATION',18,h-18);fx.strokeStyle='#66d9d255';fx.strokeRect(10,10,w-20,h-20);
+}
+function fieldLoop(){let speed=frun?.48:.23;fp.x+=joy.x*speed;fp.z-=joy.y*speed;fp.x=Math.max(-9,Math.min(9,fp.x));fp.z=Math.max(-8,Math.min(0,fp.z));if(keys.ArrowLeft||keys.a)fp.x-=speed;if(keys.ArrowRight||keys.d)fp.x+=speed;if(keys.ArrowUp||keys.w)fp.z-=speed;if(keys.ArrowDown||keys.s)fp.z+=speed;fp.x=Math.max(-9,Math.min(9,fp.x));fp.z=Math.max(-8,Math.min(0,fp.z));if(fp.z<=-62&&!fcomplete){fcomplete=true;$('fieldObjective').textContent='OBJECTIVE: COMPLETE';$('fieldMessage').textContent='Objective complete. Echo-2 reached the observation point. New story intel is ready in DOSSIERS.';feed('Field objective completed: observation point reached.');tone(880,.2);state.trust=Math.min(100,state.trust+3);update();save();}drawField();requestAnimationFrame(fieldLoop);}
+$('viewSwitch').addEventListener('click',()=>{fview=fview==='third'?'drone':'third';$('viewSwitch').textContent=fview==='third'?'SWITCH TO DRONE VIEW':'RETURN TO FIELD AGENT';$('fieldViewLabel').textContent='VIEW: '+(fview==='third'?'THIRD PERSON':'DRONE OVERVIEW');});
+$('fieldRun').addEventListener('click',()=>{frun=!frun;$('fieldRun').textContent='WALK / RUN: '+(frun?'RUN':'WALK');});
+$('fieldInteract').addEventListener('click',()=>{if(fp.z<=-55){fcomplete=true;$('fieldObjective').textContent='OBJECTIVE: COMPLETE';$('fieldMessage').textContent='Observation point secured. Return to COMMAND for the next briefing.';feed('Observation point interaction confirmed.');save();}else{$('fieldMessage').textContent='Nothing to interact with here. Move toward the cyan marker.';tone(280,.1);}});
+$('fieldReset').addEventListener('click',()=>{fp={x:0,z:0};fcomplete=false;$('fieldObjective').textContent='OBJECTIVE: REACH THE MARKED OBSERVATION POINT';$('fieldMessage').textContent='Position reset. Reach the cyan marker.';});
+window.addEventListener('keydown',e=>{keys[e.key]=true;});window.addEventListener('keyup',e=>{keys[e.key]=false;});
+const joyEl=$('joystick'),knob=$('joyKnob');let joyOn=false;function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=38,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}joy.x=dx/max;joy.y=-dy/max;knob.style.transform='translate('+dx+'px,'+dy+'px)';}
+joyEl.addEventListener('pointerdown',e=>{joyOn=true;joyEl.setPointerCapture(e.pointerId);joyMove(e);});joyEl.addEventListener('pointermove',e=>{if(joyOn)joyMove(e);});function joyEnd(){joyOn=false;joy.x=0;joy.y=0;knob.style.transform='translate(0,0)';}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+requestAnimationFrame(fieldLoop);
 
 function drawMap(){const c=$('map'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.fillStyle='#0b1720';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#203945';ctx.lineWidth=2;for(let x=-h;x<w;x+=90){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();}for(let y=35;y<h;y+=70){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y+((y%3)*.25));ctx.stroke();}ctx.strokeStyle='#46534b';ctx.lineWidth=11;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(40,80+i*105);ctx.bezierCurveTo(260,10+i*100,530,180+i*70,950,65+i*100);ctx.stroke();}ctx.strokeStyle='#bd9e66';ctx.lineWidth=2;ctx.setLineDash([8,9]);ctx.beginPath();ctx.moveTo(160,470);ctx.bezierCurveTo(350,400,420,140,780,180);ctx.stroke();ctx.setLineDash([]);for(let i=0;i<55;i++){const x=(i*173)%w,y=(i*97)%h;ctx.fillStyle=i%5===0?'#927c59':'#263b40';ctx.fillRect(x,y,20+(i%4)*8,10+(i%3)*4);}function point(x,y,color,label){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle=color+'88';ctx.beginPath();ctx.arc(x,y,16,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#d7e4e6';ctx.font='13px monospace';ctx.fillText(label,x+13,y-12);}point(160,470,'#e1b66f','ECHO-2');point(780,180,'#66d9d2','DRONE-04');point(510,330,'#df7f78','PRISM SIGNAL');ctx.fillStyle='#d2bd8c';ctx.font='11px monospace';ctx.fillText('NOVA-7',w-100,35);ctx.strokeStyle='#5c8585';ctx.strokeRect(12,12,w-24,h-24);}
 drawMap();
