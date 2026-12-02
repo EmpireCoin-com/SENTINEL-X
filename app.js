@@ -1,5 +1,6 @@
 const SUPABASE_URL = 'https://hjmjkfwmfyfuaulhxzre.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_F38gKNbSylGqM2vZufrXDA_06zTicMh';
+const SITE_URL = 'https://empirecoin-com.github.io/SENTINEL-X/';
 const $ = id => document.getElementById(id);
 
 if (!window.supabase || !window.L) {
@@ -61,7 +62,7 @@ $('sendLink').addEventListener('click', async () => {
   $('sendLink').disabled=true;
   authMessage('Sending sign-in link…');
   try {
-    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href.split('#')[0]}});
+    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:SITE_URL}});
     authMessage(error?'Could not send sign-in link: '+error.message:'Sign-in link sent. Check your inbox and spam folder.');
   } catch (err) {
     authMessage('Sign-in request failed: '+(err?.message || 'Network error. Check your connection and try again.'));
