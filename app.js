@@ -57,14 +57,16 @@ function update(){
   $('movement').textContent=stoppedTicks>0?'STOPPED AT SIMULATED SITE':(step===0?'AWAITING INPUT':'IN MOTION');
   $('mapCoordinates').textContent=Math.abs(target[0]).toFixed(4)+'° N / '+target[1].toFixed(4)+'° E';
   $('targetState').textContent=step===0?'IDLE':'MOVING';
-  $('unitState').textContent=step===0?'READY':'PURSUIT';
+  $('unitState').textContent=satelliteOnly?'SATELLITE ONLY':(!unitVisible?'HIDDEN':(step===0?'READY':'PURSUIT'));
 }
 function tick(){
   elapsed++;
+  if(stoppedTicks>0){stoppedTicks--;update();if(stoppedTicks===0)addFeed('Contact resumed movement after a simulated stop.');return;}
   if(elapsed%5===0 && step<routePoints.length-1){
     step++;
     update();
-    addFeed(['Contact marker moving.','Pursuit unit advancing.','Route segment updated.','Simulation sector changed.','Range recalculated.'][step%5]);
+    if([1,3,4,5].includes(step)){const stops=['RESTAURANT','HOSPITAL','MOSQUE','FUEL STATION','RESIDENTIAL BUILDING'];const kind=stops[Math.floor(Math.random()*stops.length)];stoppedTicks=2+Math.floor(Math.random()*3);$('movement').textContent='STOPPED AT SIMULATED SITE';addFeed('Contact stopped near a fictional '+kind.toLowerCase()+'. Destination remains undisclosed.');}
+    else addFeed('Contact marker moving along a simulated street route.');
     if(step===routePoints.length-1){pause();$('missionStatus').textContent='SCENARIO COMPLETE';addFeed('Scenario endpoint reached. Exercise complete.');}
   } else update();
 }
@@ -85,7 +87,7 @@ function pause(){
 }
 function reset(){
   if(timer)clearInterval(timer);timer=null;running=false;step=0;elapsed=0;
-  unitLine.setLatLngs([unitPoints[0]]);trail=[routePoints[0]];routeLine.setLatLngs(trail);stoppedTicks=0;
+  unitLine.setLatLngs([unitPoints[0]]);trail=[routePoints[0]];routeLine.setLatLngs(trail);stoppedTicks=0;trail=[routePoints[0]];routeLine.setLatLngs(trail);stoppedTicks=0;
   $('missionStatus').textContent='STANDBY';$('startMission').disabled=false;$('pauseMission').disabled=true;
   update();addFeed('Scenario reset. Awaiting operator command.');
 }
