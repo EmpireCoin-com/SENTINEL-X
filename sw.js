@@ -1,5 +1,5 @@
-const CACHE='sentinel-x-v11';
-const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./mission-designer.html','./designer.js','./live-map.html','./live-map.js','./studio.css'];
+const CACHE='sentinel-x-v12';
+const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./mission-designer.html','./designer.js','./live-map.html','./live-map.js','./studio.css','./ghost-operator.html'];
 const CDN=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await Promise.all(CDN.map(url=>cache.add(url).catch(()=>null)));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('sentinel-x-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
