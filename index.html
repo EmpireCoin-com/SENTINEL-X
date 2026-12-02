@@ -62,6 +62,14 @@
     </aside>
   </main>
   <footer>Map data © OpenStreetMap contributors · Satellite imagery is not included in this starter.</footer>
+  <script>
+    document.addEventListener('click', function(event) {
+      if (event.target && event.target.closest && event.target.closest('#sendLink')) {
+        var message = document.getElementById('authMessage');
+        if (message) message.textContent = 'Button received. Starting sign-in…';
+      }
+    }, true);
+  </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script src="./app.js"></script>
