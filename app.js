@@ -41,14 +41,37 @@ function updateAuthUI(){
 }
 async function loadOwnedDevice(){
   if(!currentUser||!online())return;
-  const {data,error}=await db.from('devices').select('id,codename,sharing_enabled').eq('owner_id',currentUser.id).order('created_at',{ascending:true}).limit(1).maybeSingle();
+  const {data,error}=await db.from('devices').select('id,codename,sharing_enabled,last_seen_at,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:true});
   if(error){authMessage('Device lookup failed: '+error.message);return;}
-  if(data){
-    deviceId=data.id;$('codename').value=data.codename;
-    $('start').disabled=!!data.sharing_enabled||!online();$('stop').disabled=!data.sharing_enabled;
-    setStatus(data.sharing_enabled?'SHARING ENABLED · RESTART REQUIRED':'DEVICE REGISTERED');
-    authMessage((currentUser.is_anonymous?'Guest device ':'Device ')+data.codename+' is registered.');
-  }else{deviceId=null;$('start').disabled=true;setStatus('DEVICE NOT REGISTERED');}
+  const list=$('deviceList');list.replaceChildren();
+  if(!data||!data.length){
+    list.textContent='No devices registered yet.';
+    deviceId=null;$('start').disabled=true;setStatus('DEVICE NOT REGISTERED');return;
+  }
+  if(!deviceId||!data.some(d=>d.id===deviceId))deviceId=data[0].id;
+  for(const device of data){
+    const item=document.createElement('button');
+    item.type='button';item.className='device-item'+(device.id===deviceId?' selected':'');
+    const title=document.createElement('strong');title.textContent=device.codename;
+    const state=document.createElement('span');state.textContent=device.sharing_enabled?'SHARING ENABLED':'NOT SHARING';
+    const seen=document.createElement('small');seen.textContent=device.last_seen_at?'Last update: '+new Date(device.last_seen_at).toLocaleString():'No location update yet';
+    item.append(title,state,seen);
+    item.addEventListener('click',()=>{
+      deviceId=device.id;$('codename').value=device.codename;
+      $('start').disabled=!!device.sharing_enabled||!online();$('stop').disabled=!device.sharing_enabled;
+      setStatus(device.sharing_enabled?'SHARING ENABLED · RESTART REQUIRED':'DEVICE REGISTERED');
+      authMessage('Selected device '+device.codename+'.');
+      for(const el of list.querySelectorAll('.device-item'))el.classList.toggle('selected',el===item);
+    });
+    list.append(item);
+  }
+  const selected=data.find(d=>d.id===deviceId);
+  if(selected){
+    $('codename').value=selected.codename;
+    $('start').disabled=!!selected.sharing_enabled||!online();
+    $('stop').disabled=!selected.sharing_enabled;
+    setStatus(selected.sharing_enabled?'SHARING ENABLED · RESTART REQUIRED':'DEVICE REGISTERED');
+  }
 }
 async function refreshSession(){
   if(!db){updateAuthUI();return;}
@@ -108,6 +131,7 @@ $('registerDevice').addEventListener('click',async()=>{
   if(error){authMessage('Device registration failed: '+error.message);return;}
   deviceId=data.id;setStatus('DEVICE REGISTERED');$('start').disabled=false;
   authMessage('Device '+codename+' registered. Location sharing remains OFF until you start it.');
+  await loadOwnedDevice();
 });
 function stopSharing(){
   if(gpsWatch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatch);
@@ -148,6 +172,7 @@ $('demo').addEventListener('click',()=>{
   else authMessage('Demo mode is available, but the map library is not cached yet. Connect once and reload.');
 });
 $('clearDemo').addEventListener('click',()=>{if(demoMarker&&map){map.removeLayer(demoMarker);demoMarker=null;}});
+$('refreshDevices').addEventListener('click',loadOwnedDevice);
 $('roads').addEventListener('click',()=>{if(roads&&map&&!map.hasLayer(roads))roads.addTo(map);});
 if(db){
   db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setTimeout(refreshSession,0);});
