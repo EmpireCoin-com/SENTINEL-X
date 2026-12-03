@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080e16">
   <meta name="description" content="SENTINEL-X fictional intelligence and geospatial operations simulation.">
   <title>SENTINEL-X // OPERATIONS</title>
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./app-icon.svg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./style.css">
 <style>.launch-main{display:inline-block;background:#17616a;border:1px solid #47cbd0;color:#fff!important;padding:10px 16px;text-decoration:none;font-weight:800;letter-spacing:1px;border-radius:3px;box-shadow:0 0 16px #36c5c533}@media(max-width:760px){.top-center{display:block!important;position:absolute;right:9px;top:17px}.launch-main{padding:8px 10px;font-size:9px}.topbar{padding-right:125px!important}.top-right{display:none!important}}</style></head>
@@ -78,5 +78,49 @@
   <footer><span>SX / GEOSPATIAL OPERATIONS NETWORK</span><span>BUILD 0.5.0 // FICTIONAL TRAINING ENVIRONMENT</span><span>© SENTINEL-X</span></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./app.js"></script>
+<style>
+#sx-pwa-tools{position:fixed;z-index:99999;right:12px;bottom:12px;display:flex;gap:7px;align-items:center;font:11px Arial,sans-serif}
+#sx-pwa-tools button{border:1px solid #79dce6;background:#071b28ee;color:#eafaff;padding:10px 12px;border-radius:4px;font-weight:800;letter-spacing:.6px;box-shadow:0 4px 18px #0008}
+#sx-pwa-tools #sx-update{display:none;border-color:#d6b879;color:#ffe2a5}
+#sx-pwa-note{display:none;position:fixed;z-index:99998;right:12px;bottom:58px;max-width:min(330px,calc(100vw - 24px));padding:10px 12px;background:#07131ff2;border:1px solid #79dce6;color:#eafaff;font:11px/1.5 Arial,sans-serif}
+</style>
+<div id="sx-pwa-tools"><button id="sx-install" type="button">＋ INSTALL APP</button><button id="sx-update" type="button">UPDATE READY · RESTART</button></div><div id="sx-pwa-note"></div>
+<script>
+(()=>{
+ const installBtn=document.getElementById('sx-install'),updateBtn=document.getElementById('sx-update'),note=document.getElementById('sx-pwa-note');
+ let installPrompt=null,registration=null;
+ const say=t=>{note.textContent=t;note.style.display='block';};
+ if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)installBtn.style.display='none';
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.textContent='＋ INSTALL SENTINEL-X';});
+ installBtn.addEventListener('click',async()=>{
+   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';}
+   else say('To install: open Chrome menu ⋮ and choose “Install app” or “Add to Home screen”.');
+ });
+ window.addEventListener('appinstalled',()=>{installBtn.style.display='none';say('SENTINEL-X installed successfully.');});
+ if('serviceWorker' in navigator){
+   window.addEventListener('load',async()=>{
+     try{
+       registration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+       registration.update().catch(()=>{});
+       if(registration.waiting&&navigator.serviceWorker.controller)updateBtn.style.display='block';
+       registration.addEventListener('updatefound',()=>{
+         const worker=registration.installing;
+         if(!worker)return;
+         worker.addEventListener('statechange',()=>{
+           if(worker.state==='installed'&&navigator.serviceWorker.controller)updateBtn.style.display='block';
+         });
+       });
+       navigator.serviceWorker.addEventListener('controllerchange',()=>{
+         if(!window.__sxReloading){window.__sxReloading=true;window.location.reload();}
+       });
+     }catch(e){say('Automatic updates could not be enabled. Check your internet connection.');}
+   });
+ }
+ updateBtn.addEventListener('click',()=>{
+   const worker=registration&&(registration.waiting||registration.installing);
+   if(worker){worker.postMessage('SKIP_WAITING');updateBtn.textContent='UPDATING…';}
+ });
+})();
+</script>
 </body>
 </html>
