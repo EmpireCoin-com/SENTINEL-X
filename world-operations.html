@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#050a10"><title>SENTINEL-X // WORLD OPERATIONS</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#050a10"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./app-icon.svg"><title>SENTINEL-X // WORLD OPERATIONS</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--cyan:#79dce6;--gold:#d6b879;--red:#ff4c50;--panel:#07131eea;--line:#4d7b8b88}
@@ -73,4 +73,48 @@ $('back').onclick=()=>{run=false;cancelAnimationFrame(anim);document.body.classL
 $('hide').onclick=()=>{hidden=!hidden;if(pursuer){if(hidden)map.removeLayer(pursuer);else pursuer.addTo(map)}$('hide').textContent=hidden?'SHOW PURSUER':'HIDE PURSUER'};
 [[34.5281,69.1717],[34.5155,69.1822],[34.5412,69.1550],[34.5020,69.1900],[34.5600,69.2100]].forEach((p,i)=>{let m=L.marker(p,{icon:icon('camera','◉')}).addTo(cameraLayer);m.on('click',()=>showCamera('SAT-CAM-'+(i+1)))});refresh();dayClock();setInterval(dayClock,30000);map.on('zoomend',()=>{$('scale').textContent='1:'+Math.round(591657550/(Math.pow(2,map.getZoom()))).toLocaleString()});setTimeout(()=>map.invalidateSize(true),700);
 })();
-</script></body></html>
+</script><style>
+#sx-pwa-tools{position:fixed;z-index:99999;right:12px;bottom:12px;display:flex;gap:7px;align-items:center;font:11px Arial,sans-serif}
+#sx-pwa-tools button{border:1px solid #79dce6;background:#071b28ee;color:#eafaff;padding:10px 12px;border-radius:4px;font-weight:800;letter-spacing:.6px;box-shadow:0 4px 18px #0008}
+#sx-pwa-tools #sx-update{display:none;border-color:#d6b879;color:#ffe2a5}
+#sx-pwa-note{display:none;position:fixed;z-index:99998;right:12px;bottom:58px;max-width:min(330px,calc(100vw - 24px));padding:10px 12px;background:#07131ff2;border:1px solid #79dce6;color:#eafaff;font:11px/1.5 Arial,sans-serif}
+</style>
+<div id="sx-pwa-tools"><button id="sx-install" type="button">＋ INSTALL APP</button><button id="sx-update" type="button">UPDATE READY · RESTART</button></div><div id="sx-pwa-note"></div>
+<script>
+(()=>{
+ const installBtn=document.getElementById('sx-install'),updateBtn=document.getElementById('sx-update'),note=document.getElementById('sx-pwa-note');
+ let installPrompt=null,registration=null;
+ const say=t=>{note.textContent=t;note.style.display='block';};
+ if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)installBtn.style.display='none';
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.textContent='＋ INSTALL SENTINEL-X';});
+ installBtn.addEventListener('click',async()=>{
+   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';}
+   else say('To install: open Chrome menu ⋮ and choose “Install app” or “Add to Home screen”.');
+ });
+ window.addEventListener('appinstalled',()=>{installBtn.style.display='none';say('SENTINEL-X installed successfully.');});
+ if('serviceWorker' in navigator){
+   window.addEventListener('load',async()=>{
+     try{
+       registration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+       registration.update().catch(()=>{});
+       if(registration.waiting&&navigator.serviceWorker.controller)updateBtn.style.display='block';
+       registration.addEventListener('updatefound',()=>{
+         const worker=registration.installing;
+         if(!worker)return;
+         worker.addEventListener('statechange',()=>{
+           if(worker.state==='installed'&&navigator.serviceWorker.controller)updateBtn.style.display='block';
+         });
+       });
+       navigator.serviceWorker.addEventListener('controllerchange',()=>{
+         if(!window.__sxReloading){window.__sxReloading=true;window.location.reload();}
+       });
+     }catch(e){say('Automatic updates could not be enabled. Check your internet connection.');}
+   });
+ }
+ updateBtn.addEventListener('click',()=>{
+   const worker=registration&&(registration.waiting||registration.installing);
+   if(worker){worker.postMessage('SKIP_WAITING');updateBtn.textContent='UPDATING…';}
+ });
+})();
+</script>
+</body></html>
