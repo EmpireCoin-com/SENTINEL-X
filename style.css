@@ -48,3 +48,33 @@
   #sx-pwa-tools{display:none!important}
   .map-stage{background:#07121b}
 }
+
+/* v0.8 — expandable map workspace and collapsible information rails */
+.map-utility{position:absolute;z-index:650;left:12px;bottom:44px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+.map-utility button{background:#071722ed;border:1px solid #47798a;color:#cce5ec;padding:7px 9px;font:8px/1.2 ui-monospace,monospace;letter-spacing:.6px;backdrop-filter:blur(8px)}
+.map-utility button[aria-pressed="true"],.map-utility button[aria-expanded="false"]{border-color:var(--cyan);color:var(--cyan);background:#10313beF}
+.command-layout.hide-left{grid-template-columns:0 minmax(0,1fr) 260px}
+.command-layout.hide-right{grid-template-columns:245px minmax(0,1fr) 0}
+.command-layout.hide-left .left-rail,.command-layout.hide-right .right-rail{display:none}
+.command-layout.hide-left.hide-right{grid-template-columns:minmax(0,1fr)}
+.command-layout.map-focus{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 100px);min-height:0;padding:0;gap:0}
+.command-layout.map-focus .left-rail,.command-layout.map-focus .right-rail{display:none}
+.command-layout.map-focus .map-stage{height:100%;border:0}
+body.map-focus-mode footer{display:none}
+body.map-focus-mode .topbar{height:58px}
+@media(max-width:760px){
+ .map-utility{left:7px;right:7px;bottom:40px;gap:4px;max-width:calc(100% - 14px)}
+ .map-utility button{padding:7px 8px;font-size:7px}
+ .command-layout.hide-left .left-rail,.command-layout.hide-right .right-rail{display:none}
+ .command-layout.map-focus{height:calc(100dvh - 88px);min-height:0;padding:0;display:flex;flex-direction:column}
+ .command-layout.map-focus .map-stage{height:100%;min-height:0;max-height:none;flex:1}
+ body.map-focus-mode .topbar{min-height:88px;height:88px}
+ body.map-focus-mode .top-center{display:none!important}
+ body.map-focus-mode .topbar{padding:0 12px!important;align-items:center}
+ body.map-focus-mode .brand-mark{width:29px;height:29px}
+ body.map-focus-mode h1{font-size:16px}
+ .command-layout.map-focus .map-topline{top:9px}
+ .command-layout.map-focus .map-controls{top:36px}
+ .command-layout.map-focus .map-disclaimer{bottom:8px}
+ .command-layout.map-focus .map-utility{bottom:39px}
+}
