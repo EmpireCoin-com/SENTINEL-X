@@ -1,4 +1,4 @@
-const CACHE='sentinel-x-v16';
+const CACHE='sentinel-x-v17';
 const FILES=['./','./index.html','./world-operations.html','./style.css?v=16','./app.js','./manifest.webmanifest','./app-icon.svg','./mission-designer.html','./designer.js','./live-map.html','./live-map.js','./studio.css','./ghost-operator.html'];
 const CDN=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await Promise.all(CDN.map(url=>cache.add(url).catch(()=>null)));})()));
