@@ -8,7 +8,7 @@
   <title>SENTINEL-X // OPERATIONS</title>
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./app-icon.svg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./style.css?v=15">
+  <link rel="stylesheet" href="./style.css?v=16">
 <style>
 .launch-main{display:inline-block;background:#17616a;border:1px solid #47cbd0;color:#fff!important;padding:10px 16px;text-decoration:none;font-weight:800;letter-spacing:1px;border-radius:3px;box-shadow:0 0 16px #36c5c533}
 @media(max-width:760px){
@@ -64,6 +64,11 @@
       <div class="map-topline"><span><i class="live-dot"></i> GLOBAL THEATER MAP</span><span id="mapCoordinates">34.5553° N / 69.2075° E</span></div>
       <div id="map"></div>
       <div class="map-controls"><div class="layer-switch"><button id="mapLayer" class="selected">MAP</button><button id="satLayer">SATELLITE</button><button id="hybridLayer">HYBRID</button></div><div class="view-switch"><button id="afghanistanView" class="selected">AFGHANISTAN</button><button id="worldView">WORLD</button></div></div>
+      <div class="map-utility" aria-label="Map layout controls">
+        <button type="button" id="toggleLeftPanel" aria-expanded="true" title="Show or hide mission controls">☰ LEFT PANEL</button>
+        <button type="button" id="toggleRightPanel" aria-expanded="true" title="Show or hide information panel">INFO PANEL</button>
+        <button type="button" id="toggleMapFocus" aria-pressed="false" title="Expand map workspace">⛶ EXPAND MAP</button>
+      </div>
       <div class="map-disclaimer">ALL TRACKS, COORDINATES AND EVENTS ARE FICTIONAL. NO REAL PERSON OR DEVICE IS BEING TRACKED.</div>
     </section>
     <aside class="right-rail">
