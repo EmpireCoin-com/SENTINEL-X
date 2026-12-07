@@ -9,7 +9,19 @@
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./app-icon.svg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./style.css">
-<style>.launch-main{display:inline-block;background:#17616a;border:1px solid #47cbd0;color:#fff!important;padding:10px 16px;text-decoration:none;font-weight:800;letter-spacing:1px;border-radius:3px;box-shadow:0 0 16px #36c5c533}@media(max-width:760px){.top-center{display:block!important;position:absolute;right:9px;top:17px}.launch-main{padding:8px 10px;font-size:9px}.topbar{padding-right:125px!important}.top-right{display:none!important}}</style></head>
+<style>
+.launch-main{display:inline-block;background:#17616a;border:1px solid #47cbd0;color:#fff!important;padding:10px 16px;text-decoration:none;font-weight:800;letter-spacing:1px;border-radius:3px;box-shadow:0 0 16px #36c5c533}
+@media(max-width:760px){
+ .topbar{height:auto!important;min-height:88px;display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:9px 12px 0!important}
+ .brand{order:0}
+ .top-center{display:flex!important;position:static!important;order:2;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:0;padding:8px 0 10px;scrollbar-width:none}
+ .top-center::-webkit-scrollbar{display:none}
+ .top-center a{flex:0 0 auto;white-space:nowrap;margin:0 18px 0 0!important;font-size:9px}
+ .launch-main{padding:7px 9px;font-size:8px}
+ .top-right{display:none!important}
+ #sx-pwa-tools{display:none!important}
+}
+</style></head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="brand-mark">SX</div><div><div class="eyebrow">GEOSPATIAL OPERATIONS NETWORK</div><h1>SENTINEL<span>-X</span></h1></div></div>
