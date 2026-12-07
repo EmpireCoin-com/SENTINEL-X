@@ -65,9 +65,9 @@
       <div id="map"></div>
       <div class="map-controls"><div class="layer-switch"><button id="mapLayer" class="selected">MAP</button><button id="satLayer">SATELLITE</button><button id="hybridLayer">HYBRID</button></div><div class="view-switch"><button id="afghanistanView" class="selected">AFGHANISTAN</button><button id="worldView">WORLD</button></div></div>
       <div class="map-utility" aria-label="Map layout controls">
-        <button type="button" id="toggleLeftPanel" aria-expanded="true" title="Show or hide mission controls">☰ LEFT PANEL</button>
-        <button type="button" id="toggleRightPanel" aria-expanded="true" title="Show or hide information panel">INFO PANEL</button>
-        <button type="button" id="toggleMapFocus" aria-pressed="false" title="Expand map workspace">⛶ EXPAND MAP</button>
+        <button type="button" id="toggleLeftPanel" onclick="sxToggleRail('left')" aria-expanded="true" title="Show or hide mission controls">☰ LEFT PANEL</button>
+        <button type="button" id="toggleRightPanel" onclick="sxToggleRail('right')" aria-expanded="true" title="Show or hide information panel">INFO PANEL</button>
+        <button type="button" id="toggleMapFocus" onclick="sxToggleMapFocus()" aria-pressed="false" title="Expand map workspace">⛶ EXPAND MAP</button>
       </div>
       <div class="map-disclaimer">ALL TRACKS, COORDINATES AND EVENTS ARE FICTIONAL. NO REAL PERSON OR DEVICE IS BEING TRACKED.</div>
     </section>
@@ -136,6 +136,11 @@
    if(worker){worker.postMessage('SKIP_WAITING');updateBtn.textContent='UPDATING…';}
  });
 })();
+</script>
+
+<script>
+window.sxToggleRail=function(side){const layout=document.querySelector('.command-layout');if(!layout)return;const btn=document.getElementById(side==='left'?'toggleLeftPanel':'toggleRightPanel');const cls=side==='left'?'hide-left':'hide-right';const hidden=layout.classList.toggle(cls);if(btn){btn.setAttribute('aria-expanded',String(!hidden));btn.textContent=side==='left'?(hidden?'☰ SHOW LEFT':'☰ LEFT PANEL'):(hidden?'INFO: SHOW':'INFO PANEL');}window.dispatchEvent(new Event('resize'));};
+window.sxToggleMapFocus=function(){const layout=document.querySelector('.command-layout');const btn=document.getElementById('toggleMapFocus');if(!layout||!btn)return;const active=layout.classList.toggle('map-focus');document.body.classList.toggle('map-focus-mode',active);btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'↙ EXIT EXPANDED':'⛶ EXPAND MAP';window.dispatchEvent(new Event('resize'));};
 </script>
 </body>
 </html>
