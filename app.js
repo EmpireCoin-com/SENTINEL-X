@@ -118,3 +118,33 @@ $('satelliteMode').addEventListener('click',()=>{satelliteOnly=!satelliteOnly;$(
 function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+'Z';}
 $('satLayer').classList.add('selected');$('mapLayer').classList.remove('selected');clock();setInterval(clock,1000);update();loadRoadRoute();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+/* Expandable map layout controls */
+(()=>{
+ const layout=document.querySelector('.command-layout');
+ const left=document.getElementById('toggleLeftPanel');
+ const right=document.getElementById('toggleRightPanel');
+ const focus=document.getElementById('toggleMapFocus');
+ if(!layout||!left||!right||!focus)return;
+ const refresh=()=>{setTimeout(()=>map.invalidateSize({animate:false}),180);};
+ left.addEventListener('click',()=>{
+   const hidden=layout.classList.toggle('hide-left');
+   left.setAttribute('aria-expanded',String(!hidden));
+   left.textContent=hidden?'☰ SHOW LEFT':'☰ LEFT PANEL';
+   refresh();
+ });
+ right.addEventListener('click',()=>{
+   const hidden=layout.classList.toggle('hide-right');
+   right.setAttribute('aria-expanded',String(!hidden));
+   right.textContent=hidden?'INFO: SHOW':'INFO PANEL';
+   refresh();
+ });
+ focus.addEventListener('click',()=>{
+   const active=layout.classList.toggle('map-focus');
+   document.body.classList.toggle('map-focus-mode',active);
+   focus.setAttribute('aria-pressed',String(active));
+   focus.textContent=active?'↙ EXIT EXPANDED':'⛶ EXPAND MAP';
+   refresh();
+ });
+ window.addEventListener('resize',refresh);
+})();
