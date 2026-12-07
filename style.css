@@ -78,3 +78,8 @@ body.map-focus-mode .topbar{height:58px}
  .command-layout.map-focus .map-disclaimer{bottom:8px}
  .command-layout.map-focus .map-utility{bottom:39px}
 }
+
+/* v0.9 — reliable mobile map controls */
+.map-utility{position:absolute!important;z-index:2000!important;pointer-events:auto!important}
+.map-utility button{position:relative;z-index:2001;pointer-events:auto!important;cursor:pointer;touch-action:manipulation}
+@media(max-width:760px){.map-utility{position:fixed!important;left:10px!important;right:10px!important;bottom:78px!important;max-width:none!important;justify-content:center!important;padding:5px;background:#06121bef;border:1px solid #294655;box-shadow:0 5px 18px #0008}.command-layout.map-focus{position:relative!important;height:calc(100dvh - 88px)!important;min-height:0!important;overflow:visible!important}.command-layout.map-focus .map-stage{height:100%!important;min-height:0!important;max-height:none!important;flex:1 1 auto!important}.command-layout.map-focus .map-utility{position:fixed!important;bottom:78px!important}}
