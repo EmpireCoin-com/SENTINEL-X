@@ -16,8 +16,8 @@ const targetIcon=L.divIcon({className:'marker-wrap',html:'<div class="gps-target
 const unitIcon=L.divIcon({className:'marker-wrap',html:'<div class="gps-unit"><b>03</b></div>',iconSize:[38,38],iconAnchor:[19,19]});
 targetMarker=L.marker(roadPath[0],{icon:targetIcon,zIndexOffset:900}).addTo(map).bindTooltip('TARGET 01 · FICTIONAL',{direction:'top'});
 unitMarker=L.marker(roadPath[0],{icon:unitIcon,zIndexOffset:700}).addTo(map).bindTooltip('PURSUER 03 · FICTIONAL',{direction:'top'});
-trailLine=L.polyline([roadPath[0]],{color:'#ff414b',weight:4,opacity:.95}).addTo(map);
-unitLine=L.polyline([roadPath[0]],{color:'#43d3dc',weight:2,opacity:.8,dashArray:'5 7'}).addTo(map);
+trailLine=L.polyline([roadPath[0]],{color:'#ff414b',weight:4,opacity:.95});
+unitLine=L.polyline([roadPath[0]],{color:'#43d3dc',weight:2,opacity:.8,dashArray:'5 7'});
 map.setView([33.8,67.4],6);
 
 function addFeed(message){
