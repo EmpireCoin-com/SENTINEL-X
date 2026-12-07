@@ -39,3 +39,14 @@
  .map-disclaimer{left:8px;right:auto;bottom:9px;max-width:calc(100% - 75px);text-align:left;font-size:6px;line-height:1.35;background:#07131dcc;padding:5px 6px;border:1px solid #2a4050}
  .leaflet-control-zoom{margin-bottom:9px!important;margin-right:9px!important}
 }
+
+
+/* SENTINEL-X visual correction: dark command-map basemap */
+#map .leaflet-tile-pane .leaflet-tile{
+  filter: brightness(.43) saturate(.72) contrast(1.12) hue-rotate(4deg);
+}
+#map .leaflet-overlay-pane{filter:none}
+@media(max-width:760px){
+  #sx-pwa-tools{display:none!important}
+  .map-stage{background:#07121b}
+}
