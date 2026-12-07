@@ -26,3 +26,16 @@
 .gps-target b{display:none}
 .gps-unit{display:none!important}
 @media(max-width:760px){.map-stage{height:64vh;min-height:390px}.map-controls{top:42px;right:8px;left:8px;justify-content:space-between;flex-wrap:wrap}.map-controls button{padding:7px 8px;font-size:8px}.map-disclaimer{max-width:180px;bottom:10px;right:8px}}
+
+/* v0.7 — mobile layout repair */
+@media(max-width:760px){
+ .topbar{overflow:hidden}
+ .command-layout{padding:7px;gap:8px}
+ .map-stage{height:58vh;min-height:350px;max-height:560px}
+ .map-topline{top:10px;left:10px;right:10px;font-size:8px}
+ .map-controls{top:38px;left:8px;right:8px;gap:4px}
+ .map-controls button{font-size:8px;padding:7px 7px;letter-spacing:.5px}
+ .layer-switch,.view-switch{padding:2px;gap:2px}
+ .map-disclaimer{left:8px;right:auto;bottom:9px;max-width:calc(100% - 75px);text-align:left;font-size:6px;line-height:1.35;background:#07131dcc;padding:5px 6px;border:1px solid #2a4050}
+ .leaflet-control-zoom{margin-bottom:9px!important;margin-right:9px!important}
+}
