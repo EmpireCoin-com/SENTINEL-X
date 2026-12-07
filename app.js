@@ -5,8 +5,8 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
 const imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
 const labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Labels © Esri'});
-osm.addTo(map);
-let activeLayer='map';
+imagery.addTo(map);
+let activeLayer='satellite';
 
 const waypoints=[[69.2075,34.5553],[68.4269,33.5539],[65.7101,31.6289]];
 let roadPath=[[34.5553,69.2075],[34.48,69.12],[34.38,69.03],[34.25,68.95],[34.12,68.86],[33.98,68.77],[33.82,68.68],[33.68,68.57],[33.5539,68.4269],[33.43,68.24],[33.30,68.05],[33.12,67.85],[32.95,67.63],[32.78,67.41],[32.58,67.16],[32.38,66.91],[32.17,66.67],[31.96,66.42],[31.78,66.18],[31.62,65.94],[31.50,65.70],[31.6289,65.7101]];
@@ -116,5 +116,5 @@ $('worldView').addEventListener('click',()=>{map.setView([25,50],2);$('worldView
 $('toggleUnit').addEventListener('click',()=>{unitVisible=!unitVisible;$('unitVisibility').textContent=unitVisible?'VISIBLE':'HIDDEN';$('toggleUnit').textContent=unitVisible?'HIDE PURSUER':'SHOW PURSUER';addFeed(unitVisible?'Pursuer marker shown.':'Pursuer marker hidden.');update();});
 $('satelliteMode').addEventListener('click',()=>{satelliteOnly=!satelliteOnly;$('satelliteMode').textContent='SATELLITE ONLY: '+(satelliteOnly?'ON':'OFF');addFeed(satelliteOnly?'Fictional satellite-only display enabled.':'Satellite-only display disabled.');update();});
 function clock(){$('clock').textContent=new Date().toISOString().slice(11,19)+'Z';}
-clock();setInterval(clock,1000);update();loadRoadRoute();
+$('satLayer').classList.add('selected');$('mapLayer').classList.remove('selected');clock();setInterval(clock,1000);update();loadRoadRoute();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
