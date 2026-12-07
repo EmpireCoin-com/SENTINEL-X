@@ -1,5 +1,5 @@
-const CACHE='sentinel-x-v14';
-const FILES=['./','./index.html','./world-operations.html','./style.css','./app.js','./manifest.webmanifest','./app-icon.svg','./mission-designer.html','./designer.js','./live-map.html','./live-map.js','./studio.css','./ghost-operator.html'];
+const CACHE='sentinel-x-v15';
+const FILES=['./','./index.html','./world-operations.html','./style.css?v=15','./app.js','./manifest.webmanifest','./app-icon.svg','./mission-designer.html','./designer.js','./live-map.html','./live-map.js','./studio.css','./ghost-operator.html'];
 const CDN=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await Promise.all(CDN.map(url=>cache.add(url).catch(()=>null)));})()));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
